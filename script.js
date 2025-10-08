@@ -2,30 +2,28 @@ const input = document.getElementById("input")
 const bottone = document.getElementById("btn-agg")
 const lista = document.getElementById("lista")
 
-const aggiungi = function () {
-  bottone.addEventListener("click", function (e) {
-    e.preventDefault()
+bottone.addEventListener("click", function (e) {
+  e.preventDefault()
 
-    const li = document.createElement("li")
-    li.innerText = input.value
+  if (input.value === "") {
+    alert("inserisci qualcosa")
+    return
+  }
 
-    const bottoneElimina = document.createElement("button")
-    bottoneElimina.innerText = "X"
-    bottoneElimina.classList.add("elimina")
+  const li = document.createElement("li")
+  li.innerText = input.value
+  lista.appendChild(li)
+  input.value = ""
 
-    bottoneElimina.addEventListener("click", function () {
-      lista.removeChild(li)
-    })
-
-    li.appendChild(bottoneElimina)
-    lista.appendChild(li)
-
-    input.value = ""
-
-    li.addEventListener("click", function () {
-      li.classList.add("completato")
-    })
+  const bottoneDelete = document.createElement("button")
+  li.appendChild(bottoneDelete)
+  bottoneDelete.innerText = "X"
+  bottoneDelete.classList.add("elimina")
+  bottoneDelete.addEventListener("click", function () {
+    lista.removeChild(li)
   })
-}
 
-aggiungi()
+  li.addEventListener("click", function () {
+    li.classList.add("completato")
+  })
+})
